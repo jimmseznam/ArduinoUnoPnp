@@ -1,15 +1,16 @@
 # ArduinoUnoPnp
-Control Pick & Place machine (originally 3018 CNC Router Machine for GRBL, about $150) via serial ASCII msg.
+ArduinoUnoPnp.ino control Pick & Place machine (originally 3018 CNC Router Machine for GRBL, about $150) via serial ASCII msg.
 Characteristics:
 1. Four-axis control (steper drivers x, y, z, angle)
 2. PWM DC motor control for vaccu pump
 3. Vacuum relay control
-4. 
+   
 
 ArduinoUnoPnp.ino is simple code for controling 4 stepper motors (in Timer1 interrupt routine ISR(TIMER1_COMPA_vect)
-Parent application PickPlace.exe (Delphi), which controls PnP, sends ASCII machine control messages to Arduino via RS232 from PC. 
+Parent application **PickPlace.exe** (Delphi12), which controls PnP process, sends ASCII machine control messages to Arduino via serial port from PC. 
+This application uses the output from the **KiCad** program in CSV format as input data.
 Positions messages are received thru interrupt routine ISR(USART_RX_vect). 
-Example of ASCII control msg: <G|X|Y|Z|A|Pump|Relay|SpeedDiv>
+Example of ASCII control msg: **<G|X|Y|Z|A|Pump|Relay|SpeedDiv>**
 Where: 
 
 
